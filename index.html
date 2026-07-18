@@ -40,6 +40,10 @@
         .glow-btn:hover {
             box-shadow: 0 0 30px rgba(127, 0, 255, 0.6);
         }
+
+        /* Language Toggle Rules */
+        html[lang="ko"] .lang-en { display: none !important; }
+        html[lang="en"] .lang-ko { display: none !important; }
     </style>
 </head>
 <body class="bg-brandBg text-white overflow-x-hidden selection:bg-brandPink selection:text-white">
@@ -53,34 +57,70 @@
         <div class="font-outfit text-2xl font-extrabold tracking-widest bg-gradient-glow bg-clip-text text-transparent">
             K-POP PULSE
         </div>
-        <ul class="hidden lg:flex gap-8">
-            <li><a href="#about" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">About</a></li>
-            <li><a href="#history" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">History</a></li>
-            <li><a href="#elements" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">Core Elements</a></li>
-            <li><a href="#news" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">Trending News</a></li>
-            <li><a href="#artists" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">Artists</a></li>
-            <li><a href="#quiz" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">Quiz</a></li>
-        </ul>
+        <div class="flex items-center gap-8">
+            <ul class="hidden lg:flex gap-8">
+                <li>
+                    <a href="#about" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">
+                        <span class="lang-ko">소개</span><span class="lang-en">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#history" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">
+                        <span class="lang-ko">역사</span><span class="lang-en">History</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#elements" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">
+                        <span class="lang-ko">핵심 요소</span><span class="lang-en">Core Elements</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#news" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">
+                        <span class="lang-ko">트렌드 뉴스</span><span class="lang-en">Trending News</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#artists" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">
+                        <span class="lang-ko">아티스트</span><span class="lang-en">Artists</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#quiz" class="text-gray-400 hover:text-white font-semibold transition-colors duration-300">
+                        <span class="lang-ko">퀴즈</span><span class="lang-en">Quiz</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Language Selector Button -->
+            <button onclick="toggleLanguage()" class="bg-white/5 border border-white/10 hover:bg-white/10 text-xs md:text-sm font-semibold py-1.5 px-3.5 rounded-full flex items-center gap-2 transition-all">
+                <i class="fa-solid fa-globe text-brandCyan"></i>
+                <span class="lang-ko">EN</span>
+                <span class="lang-en">KO</span>
+            </button>
+        </div>
     </nav>
 
     <!-- Hero Section -->
     <header class="min-height-[90vh] flex flex-col justify-center items-center text-center px-4 py-32 relative">
         <div class="inline-block bg-brandPink/10 border border-brandPink/30 text-brandPink text-xs md:text-sm px-4 py-1.5 rounded-full font-bold tracking-widest uppercase mb-6 animate-bounce">
-            The Sound of the Future
+            <span class="lang-ko">미래의 사운드</span>
+            <span class="lang-en">The Sound of the Future</span>
         </div>
         <h1 class="font-outfit text-4xl md:text-7xl font-extrabold leading-tight tracking-tight mb-6 max-w-4xl">
             Discover the Universe of <span class="bg-gradient-glow bg-clip-text text-transparent">K-POP</span>
         </h1>
         <p class="text-gray-400 text-sm md:text-lg max-w-2xl mb-10 leading-relaxed">
-            1992년 서태지와 아이들부터 시작해 세계를 뒤흔드는 글로벌 문화 트렌드가 되기까지, <br class="hidden md:block" />
-            K-POP의 깊이 있는 역사와 핵심 특징, 최신 트렌드를 한눈에 만나보세요.
+            <span class="lang-ko">1992년 서태지와 아이들부터 시작해 세계를 뒤흔드는 글로벌 문화 트렌드가 되기까지, K-POP의 깊이 있는 역사와 핵심 특징, 최신 트렌드를 한눈에 만나보세요.</span>
+            <span class="lang-en">From Seo Taiji and Boys in 1992 to a global cultural phenomenon shaking the world, explore the rich history, core elements, and latest trends of K-POP at a glance.</span>
         </p>
         <div class="flex flex-wrap justify-center gap-4">
             <a href="#history" class="glow-btn bg-gradient-glow text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:-translate-y-1">
-                K-POP 역사 알아보기
+                <span class="lang-ko">K-POP 역사 알아보기</span>
+                <span class="lang-en">Learn K-POP History</span>
             </a>
             <a href="#news" class="bg-white/5 border border-white/10 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-white/10 hover:-translate-y-1">
-                실시간 2026 트렌드
+                <span class="lang-ko">실시간 2026 트렌드</span>
+                <span class="lang-en">2026 Live Trends</span>
             </a>
         </div>
     </header>
@@ -88,13 +128,24 @@
     <!-- Intro Section -->
     <section id="about" class="max-w-5xl mx-auto px-6 py-20">
         <div class="text-center mb-16">
-            <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mb-4">K-POP이란 무엇인가요?</h2>
-            <p class="text-gray-400 text-sm md:text-base">위키백과 기반으로 이해하는 대중가요의 글로벌 브랜드화</p>
+            <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mb-4">
+                <span class="lang-ko">K-POP이란 무엇인가요?</span>
+                <span class="lang-en">What is K-POP?</span>
+            </h2>
+            <p class="text-gray-400 text-sm md:text-base">
+                <span class="lang-ko">위키백과 기반으로 이해하는 대중가요의 글로벌 브랜드화</span>
+                <span class="lang-en">Understanding the Global Branding of Korean Pop Music Based on Wikipedia</span>
+            </p>
         </div>
         
         <div class="bg-white/[0.02] border border-white/10 rounded-3xl p-8 md:p-12 text-center backdrop-blur-md shadow-2xl">
             <p class="text-gray-300 text-base md:text-xl leading-loose font-light">
-                <span class="text-brandPink font-bold">K-POP</span>(Korean Popular Music)은 대한민국의 대중가요 유행 음악을 통칭합니다. 1990년대 이후 서구의 팝, 힙합, R&B, EDM 등을 독창적으로 흡수 및 크로스오버하며 발전해 왔습니다. 오늘날에는 음악적 장르를 넘어, 독보적인 <span class="text-brandCyan font-semibold">비주얼 콘셉트, 완벽하게 기획된 트레이닝과 칼군무, 글로벌 팬덤 문화</span>가 결합한 독보적인 종합 예술 문화 아이콘으로 정의됩니다.
+                <span class="lang-ko">
+                    <span class="text-brandPink font-bold">K-POP</span>(Korean Popular Music)은 대한민국의 대중가요 유행 음악을 통칭합니다. 1990년대 이후 서구의 팝, 힙합, R&B, EDM 등을 독창적으로 흡수 및 크로스오버하며 발전해 왔습니다. 오늘날에는 음악적 장르를 넘어, 독보적인 <span class="text-brandCyan font-semibold">비주얼 콘셉트, 완벽하게 기획된 트레이닝과 칼군무, 글로벌 팬덤 문화</span>가 결합한 독보적인 종합 예술 문화 아이콘으로 정의됩니다.
+                </span>
+                <span class="lang-en">
+                    <span class="text-brandPink font-bold">K-POP</span> (Korean Popular Music) refers to mainstream popular music originating from South Korea. Since the 1990s, it has evolved by uniquely absorbing and crossing over Western pop, hip-hop, R&B, and EDM. Today, moving beyond a musical genre, it is defined as a unique synthesis of <span class="text-brandCyan font-semibold">visual concepts, a meticulously planned training system, synchronized choreography, and global fandom culture</span>.
+                </span>
             </p>
         </div>
     </section>
@@ -104,8 +155,14 @@
         <div class="max-w-5xl mx-auto px-6">
             <div class="text-center mb-16">
                 <span class="text-brandPink text-xs font-bold uppercase tracking-widest bg-brandPink/10 border border-brandPink/20 px-3 py-1 rounded-full">Chronology</span>
-                <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mt-4 mb-4">K-POP의 역사</h2>
-                <p class="text-gray-400 text-sm md:text-base">1990년대 음반의 태동기부터 오늘날 1,000만 장 피지컬 시대까지</p>
+                <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mt-4 mb-4">
+                    <span class="lang-ko">K-POP의 역사</span>
+                    <span class="lang-en">History of K-POP</span>
+                </h2>
+                <p class="text-gray-400 text-sm md:text-base">
+                    <span class="lang-ko">1990년대 음반의 태동기부터 오늘날 1,000만 장 피지컬 시대까지</span>
+                    <span class="lang-en">From the rise of physical albums in the 1990s to today's 10-million copy era</span>
+                </p>
             </div>
 
             <!-- Timeline -->
@@ -113,40 +170,56 @@
                 <!-- 1990s -->
                 <div class="mb-12 relative pl-8 md:pl-12">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brandPink border-4 border-brandBg"></div>
-                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-brandPink">1990년대</span>
-                    <h3 class="text-xl font-extrabold mb-2 text-white">대중음악 패러다임 시프트와 1세대 아이돌</h3>
+                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-brandPink">1990s</span>
+                    <h3 class="text-xl font-extrabold mb-2 text-white">
+                        <span class="lang-ko">대중음악 패러다임 시프트와 1세대 아이돌</span>
+                        <span class="lang-en">Pop Music Paradigm Shift & 1st Gen Idols</span>
+                    </h3>
                     <p class="text-gray-400 text-sm leading-relaxed max-w-3xl">
-                        1992년 <strong class="text-white">서태지와 아이들</strong>의 충격적인 데뷔로 댄스 및 랩 음악 중심의 10대 위주 팬덤이 형성되었습니다. 뒤이어 김건모의 《잘못된 만남》이 250만 장 이상의 대기록을 썼으며, H.O.T., 젝스키스, 신화, god 등 현대 기획사 트레이닝 시스템의 시초인 <strong class="text-white">1세대 아이돌</strong>이 태동했습니다.
+                        <span class="lang-ko">1992년 <strong class="text-white">서태지와 아이들</strong>의 충격적인 데뷔로 댄스 및 랩 음악 중심의 10대 위주 팬덤이 형성되었습니다. 뒤이어 김건모의 《잘못된 만남》이 250만 장 이상의 대기록을 썼으며, H.O.T., 젝스키스, 신화, god 등 현대 기획사 트레이닝 시스템의 시초인 <strong class="text-white">1세대 아이돌</strong>이 태동했습니다.</span>
+                        <span class="lang-en">With the shocking debut of <strong class="text-white">Seo Taiji and Boys</strong> in 1992, a teen-centered fandom focused on dance and rap music was formed. Following this, Kim Gun-mo's "Wrongful Encounter" set a record of over 2.5 million sales. The era saw the birth of <strong class="text-white">1st generation idols</strong> like H.O.T., SECHSKIES, Shinhwa, and god, marking the beginning of the modern agency training system.</span>
                     </p>
                 </div>
 
                 <!-- 2000s -->
                 <div class="mb-12 relative pl-8 md:pl-12">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brandPurple border-4 border-brandBg"></div>
-                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-brandPurple">2000년대</span>
-                    <h3 class="text-xl font-extrabold mb-2 text-white">디지털 음악 시장의 도래와 본격적 해외 개척</h3>
+                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-brandPurple">2000s</span>
+                    <h3 class="text-xl font-extrabold mb-2 text-white">
+                        <span class="lang-ko">디지털 음악 시장의 도래와 본격적 해외 개척</span>
+                        <span class="lang-en">The Era of Digital Music & Early Global Venture</span>
+                    </h3>
                     <p class="text-gray-400 text-sm leading-relaxed max-w-3xl">
-                        디지털 음원 시장이 급격히 확대되는 혼란기 속에서 동방신기, 빅뱅, 원더걸스, 소녀시대, 카라 등 <strong class="text-white">2세대 아이돌</strong>이 시장을 재편했습니다. 원더걸스의 〈Nobody〉가 한국인 최초로 미국 빌보드 핫 100 차트 76위에 진입하고, 소녀시대가 일본 오리콘 차트 1위를 휩쓸며 해외 진출 교두보를 마련했습니다.
+                        <span class="lang-ko">디지털 음원 시장이 급격히 확대되는 혼란기 속에서 동방신기, 빅뱅, 원더걸스, 소녀시대, 카라 등 <strong class="text-white">2세대 아이돌</strong>이 시장을 재편했습니다. 원더걸스의 〈Nobody〉가 한국인 최초로 미국 빌보드 핫 100 차트 76위에 진입하고, 소녀시대가 일본 오리콘 차트 1위를 휩쓸며 해외 진출 교두보를 마련했습니다.</span>
+                        <span class="lang-en">During the transition to the digital music market, <strong class="text-white">2nd generation idols</strong> like TVXQ!, BIGBANG, Wonder Girls, Girls' Generation, and Kara reshaped the market. Wonder Girls' "Nobody" became the first Korean song to enter the US Billboard Hot 100 at No. 76, and Girls' Generation swept the Japanese Oricon Charts, laying the foundation for overseas expansion.</span>
                     </p>
                 </div>
 
                 <!-- 2010s -->
                 <div class="mb-12 relative pl-8 md:pl-12">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brandCyan border-4 border-brandBg"></div>
-                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-brandCyan">2010년대</span>
-                    <h3 class="text-xl font-extrabold mb-2 text-white">글로벌 메인스트림 도약 및 밀리언셀러 재림</h3>
+                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-brandCyan">2010s</span>
+                    <h3 class="text-xl font-extrabold mb-2 text-white">
+                        <span class="lang-ko">글로벌 메인스트림 도약 및 밀리언셀러 재림</span>
+                        <span class="lang-en">Leap to Global Mainstream & Revival of Million-Sellers</span>
+                    </h3>
                     <p class="text-gray-400 text-sm leading-relaxed max-w-3xl">
-                        2012년 싸이의 〈강남스타일〉이 유튜브 돌풍을 타며 빌보드 핫 100에서 7주 연속 2위를 달성하는 기염을 토했습니다. 한편, 2013년 엑소(EXO)가 가요계 12년 만에 단일 앨범 100만 장 판매를 복원하며 누적 1000만 장 시대의 서막을 열었고, 방탄소년단(BTS)이 글로벌 팬덤 아미(ARMY)의 지지 속에 빌보드 정상에 올랐습니다.
+                        <span class="lang-ko">2012년 싸이의 〈강남스타일〉이 유튜브 돌풍을 타며 빌보드 핫 100에서 7주 연속 2위를 달성하는 기염을 토했습니다. 한편, 2013년 엑소(EXO)가 가요계 12년 만에 단일 앨범 100만 장 판매를 복원하며 누적 1000만 장 시대의 서막을 열었고, 방탄소년단(BTS)이 글로벌 팬덤 아미(ARMY)의 지지 속에 빌보드 정상에 올랐습니다.</span>
+                        <span class="lang-en">In 2012, Psy's "Gangnam Style" created a global YouTube sensation, staying at No. 2 on the Billboard Hot 100 for 7 consecutive weeks. Meanwhile, in 2013, <strong class="text-white">EXO</strong> restored the million-seller physical album sales for the first time in 12 years, opening the era of accumulated 10-million sales, while <strong class="text-white">BTS</strong> reached the top of Billboard with the support of their global fandom, ARMY.</span>
                     </p>
                 </div>
 
                 <!-- 2020s -->
                 <div class="relative pl-8 md:pl-12">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-brandBg"></div>
-                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-white">2020년대</span>
-                    <h3 class="text-xl font-extrabold mb-2 text-white">초대형 음반 세일즈 & 2026 슈퍼 사이클</h3>
+                    <span class="absolute -left-4 md:-left-32 top-0 text-xl font-bold font-outfit text-white">2020s</span>
+                    <h3 class="text-xl font-extrabold mb-2 text-white">
+                        <span class="lang-ko">초대형 음반 세일즈 & 2026 슈퍼 사이클</span>
+                        <span class="lang-en">Unprecedented Album Sales & 2026 Super Cycle</span>
+                    </h3>
                     <p class="text-gray-400 text-sm leading-relaxed max-w-3xl">
-                        세븐틴의 《SEVENTEENTH HEAVEN》이 컴백 단 4일 만에 462만 장을 돌파하는 등 경이로운 물리 음반 세일즈 파워를 뽐냈습니다. 4세대(NewJeans 등)의 글로벌 활약 및 2026년 대형 아티스트들의 완전체 복귀 선언으로 사상 유례없는 제2의 부흥기를 맞이하고 있습니다.
+                        <span class="lang-ko">세븐틴의 《SEVENTEENTH HEAVEN》이 컴백 단 4일 만에 462만 장을 돌파하는 등 경이로운 물리 음반 세일즈 파워를 뽐냈습니다. 4세대(NewJeans 등)의 글로벌 활약 및 2026년 대형 아티스트들의 완전체 복귀 선언으로 사상 유례없는 제2의 부흥기를 맞이하고 있습니다.</span>
+                        <span class="lang-en">Seventeen's "SEVENTEENTH HEAVEN" broke records by selling over 4.62 million copies in just 4 days of its release. With the global dominance of 4th generation groups (such as NewJeans) and the announced return of legendary groups in 2026, K-POP is entering an unprecedented second golden age.</span>
                     </p>
                 </div>
             </div>
@@ -157,8 +230,14 @@
     <section id="elements" class="py-20">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-16">
-                <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mb-4">4 Core Elements</h2>
-                <p class="text-gray-400 text-sm md:text-base">K-POP 위키백과 데이터와 평론을 통해 추출한 핵심 특징</p>
+                <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mb-4">
+                    <span class="lang-ko">핵심 요소</span>
+                    <span class="lang-en">4 Core Elements</span>
+                </h2>
+                <p class="text-gray-400 text-sm md:text-base">
+                    <span class="lang-ko">K-POP 위키백과 데이터와 평론을 통해 추출한 핵심 특징</span>
+                    <span class="lang-en">Core Characteristics Derived from K-POP Wikipedia & Reviews</span>
+                </p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -169,18 +248,30 @@
                             <i class="fa-solid fa-globe text-xl bg-gradient-glow bg-clip-text text-transparent group-hover:scale-110 transition-transform"></i>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold mb-3 font-outfit">Internationalized</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">미국 팝과 흑인 음악(힙합), 일렉트로닉 댄스 등 해외 프로듀서와 협업하는 개방적이고 융합적인 멜로디 구성</p>
+                    <h3 class="text-lg font-bold mb-3 font-outfit">
+                        <span class="lang-ko">국제화된 사운드</span>
+                        <span class="lang-en">Internationalized</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        <span class="lang-ko">미국 팝과 흑인 음악(힙합), 일렉트로닉 댄스 등 해외 프로듀서와 협업하는 개방적이고 융합적인 멜로디 구성</span>
+                        <span class="lang-en">An open and fusion-based melody structure, collaborating with international producers across Western pop, hip-hop, and EDM.</span>
+                    </p>
                 </div>
                 <!-- Card 2 -->
                 <div class="group bg-white/[0.02] border border-white/5 hover:border-brandPink/40 rounded-2xl p-8 text-center transition-all duration-300 hover:-translate-y-2 backdrop-blur-md">
                     <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-glow p-[2px] mb-6">
                         <div class="w-full h-full bg-brandBg rounded-full flex items-center justify-center">
-                            <i class="fa-solid fa-person-walking-lucida text-xl bg-gradient-glow bg-clip-text text-transparent group-hover:scale-110 transition-transform"></i>
+                            <i class="fa-solid fa-person-running text-xl bg-gradient-glow bg-clip-text text-transparent group-hover:scale-110 transition-transform"></i>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold mb-3 font-outfit">Group Dance (군무)</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">해외 평론가들이 주목하는 극도로 조율된 동기화 칼군무와 눈을 뗄 수 없는 포인트 안무의 조합</p>
+                    <h3 class="text-lg font-bold mb-3 font-outfit">
+                        <span class="lang-ko">군무 (Group Dance)</span>
+                        <span class="lang-en">Group Dance</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        <span class="lang-ko">해외 평론가들이 주목하는 극도로 조율된 동기화 칼군무와 눈을 뗄 수 없는 포인트 안무의 조합</span>
+                        <span class="lang-en">Extremely synchronized choreography and signature point dances highly praised by global critics.</span>
+                    </p>
                 </div>
                 <!-- Card 3 -->
                 <div class="group bg-white/[0.02] border border-white/5 hover:border-brandCyan/40 rounded-2xl p-8 text-center transition-all duration-300 hover:-translate-y-2 backdrop-blur-md">
@@ -189,8 +280,14 @@
                             <i class="fa-solid fa-compact-disc text-xl bg-gradient-glow bg-clip-text text-transparent group-hover:scale-110 transition-transform"></i>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold mb-3 font-outfit">Visual & Fashion</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">트렌디한 비주얼 연출과 단순 무대 의상을 넘어 파리/밀라노 패션위크 앰버서더로 서는 압도적 파급력</p>
+                    <h3 class="text-lg font-bold mb-3 font-outfit">
+                        <span class="lang-ko">비주얼 & 패션</span>
+                        <span class="lang-en">Visual & Fashion</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        <span class="lang-ko">트렌디한 비주얼 연출과 단순 무대 의상을 넘어 파리/밀라노 패션위크 앰버서더로 서는 압도적 파급력</span>
+                        <span class="lang-en">Trendy visual styling and overwhelming influence, with members serving as global ambassadors for Paris and Milan fashion weeks.</span>
+                    </p>
                 </div>
                 <!-- Card 4 -->
                 <div class="group bg-white/[0.02] border border-white/5 hover:border-brandPink/40 rounded-2xl p-8 text-center transition-all duration-300 hover:-translate-y-2 backdrop-blur-md">
@@ -199,8 +296,14 @@
                             <i class="fa-solid fa-users text-xl bg-gradient-glow bg-clip-text text-transparent group-hover:scale-110 transition-transform"></i>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold mb-3 font-outfit">Systemic Fandom</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">아티스트 중심의 결속을 넘어 앨범 공동구매, 온라인 빌보드 스트리밍 총공 등을 조직하는 구조화된 팬 문화</p>
+                    <h3 class="text-lg font-bold mb-3 font-outfit">
+                        <span class="lang-ko">구조화된 팬덤</span>
+                        <span class="lang-en">Systemic Fandom</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        <span class="lang-ko">아티스트 중심의 결속을 넘어 앨범 공동구매, 온라인 빌보드 스트리밍 총공 등을 조직하는 구조화된 팬 문화</span>
+                        <span class="lang-en">A highly organized fan culture coordinating album group purchases and global streaming campaigns.</span>
+                    </p>
                 </div>
             </div>
         </div>
@@ -211,8 +314,14 @@
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-16">
                 <span class="text-brandCyan text-xs font-bold uppercase tracking-widest bg-brandCyan/10 border border-brandCyan/20 px-3 py-1 rounded-full">Live Update</span>
-                <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mt-4 mb-4">2026 K-POP Hot Trends</h2>
-                <p class="text-gray-400 text-sm md:text-base">최근 글로벌 음악 차트와 무대를 뜨겁게 달구고 있는 핵심 이슈</p>
+                <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mt-4 mb-4">
+                    <span class="lang-ko">2026 K-POP 핫 트렌드</span>
+                    <span class="lang-en">2026 K-POP Hot Trends</span>
+                </h2>
+                <p class="text-gray-400 text-sm md:text-base">
+                    <span class="lang-ko">최근 글로벌 음악 차트와 무대를 뜨겁게 달구고 있는 핵심 이슈</span>
+                    <span class="lang-en">Hot topics currently heating up global music charts and stages</span>
+                </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -223,13 +332,18 @@
                             <span class="bg-brandPink/15 text-brandPink text-[10px] font-bold px-2.5 py-0.5 rounded-full">GLOBAL CHART</span>
                             <span class="text-gray-500 text-xs">2026.07</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">BTS 정규 5집 'ARIRANG' 영국 오피셜 차트 20위 진입</h3>
+                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">
+                            <span class="lang-ko">BTS 정규 5집 'ARIRANG' 영국 오피셜 차트 20위 진입</span>
+                            <span class="lang-en">BTS 5th Album 'ARIRANG' Enters UK Official Charts at No. 20</span>
+                        </h3>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                            방탄소년단(BTS)의 새 정규 앨범 'ARIRANG'과 타이틀곡 'SWIM'이 영국 오피셜 차트 상위권에 성공적으로 안착하며 마이클 잭슨 등 전설적인 명반들에 견주는 막강한 롱런 음원 파워를 증명하고 있습니다.
+                            <span class="lang-ko">방탄소년단(BTS)의 새 정규 앨범 'ARIRANG'과 타이틀곡 'SWIM'이 영국 오피셜 차트 상위권에 성공적으로 안착하며 마이클 잭슨 등 전설적인 명반들에 견주는 막강한 롱런 음원 파워를 증명하고 있습니다.</span>
+                            <span class="lang-en">BTS's new studio album 'ARIRANG' and its title track 'SWIM' successfully landed on the UK Official Charts, demonstrating powerful long-run music streaming performance comparable to legendary masterpieces.</span>
                         </p>
                     </div>
                     <div class="text-xs text-brandCyan font-semibold flex items-center gap-1">
-                        <span>상반기 최대 프로젝트</span> &middot; <span>SWIM 돌풍</span>
+                        <span class="lang-ko">상반기 최대 프로젝트 &middot; SWIM 돌풍</span>
+                        <span class="lang-en">Biggest Project of H1 &middot; SWIM Sensation</span>
                     </div>
                 </div>
 
@@ -240,13 +354,18 @@
                             <span class="bg-brandCyan/15 text-brandCyan text-[10px] font-bold px-2.5 py-0.5 rounded-full">HOT ROOKIE</span>
                             <span class="text-gray-500 text-xs">2026.07</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">신인 KiiiKiii, 빌보드 '2026 최고의 K팝 25곡' 1위 등극</h3>
+                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">
+                            <span class="lang-ko">신인 KiiiKiii, 빌보드 '2026 최고의 K팝 25곡' 1위 등극</span>
+                            <span class="lang-en">Rookie KiiiKiii Tops Billboard's 'Best K-pop 25 Songs of 2026'</span>
+                        </h3>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                            신인 걸그룹 키키(KiiiKiii)의 데뷔곡 '404 (New Era)'가 미국 빌보드가 발표한 '2026년 최고의 K팝 25곡(현재 기준)'에서 1위에 오르며 전 세계 음악 전문가들과 팬들의 비상한 관심을 이끌어냈습니다.
+                            <span class="lang-ko">신인 걸그룹 키키(KiiiKiii)의 데뷔곡 '404 (New Era)'가 미국 빌보드가 발표한 '2026년 최고의 K팝 25곡(현재 기준)'에서 1위에 오르며 전 세계 음악 전문가들과 팬들의 비상한 관심을 이끌어냈습니다.</span>
+                            <span class="lang-en">Rookie girl group KiiiKiii's debut song '404 (New Era)' ranked No. 1 on Billboard's 'Best K-pop Songs of 2026 (so far)', drawing massive interest from global music critics and fans.</span>
                         </p>
                     </div>
                     <div class="text-xs text-brandPink font-semibold flex items-center gap-1">
-                        <span>데뷔곡 404 (New Era)</span> &middot; <span>빌보드 집중 조명</span>
+                        <span class="lang-ko">데뷔곡 404 (New Era) &middot; 빌보드 집중 조명</span>
+                        <span class="lang-en">Debut track 404 (New Era) &middot; Billboard Spotlight</span>
                     </div>
                 </div>
 
@@ -257,13 +376,18 @@
                             <span class="bg-brandPurple/15 text-brandPurple text-[10px] font-bold px-2.5 py-0.5 rounded-full">SUMMER FEVER</span>
                             <span class="text-gray-500 text-xs">2026.07</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">7월 컴백 대란 & 월드투어 피날레 스포트라이트</h3>
+                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">
+                            <span class="lang-ko">7월 컴백 대란 & 월드투어 피날레 스포트라이트</span>
+                            <span class="lang-en">July Comeback Rush & World Tour Finale Spotlight</span>
+                        </h3>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                            (여자)아이들의 미니 9집 'We made', TXT 연준의 솔로 EP, NCT 재현의 신곡 컴백과 함께 트와이스의 월드투어 'THIS IS FOR' 피날레, 데이식스(DAY6)의 10주년 투어 'The DECADE'가 성황리에 진행 중입니다.
+                            <span class="lang-ko">(여자)아이들의 미니 9집 'We made', TXT 연준의 솔로 EP, NCT 재현의 신곡 컴백과 함께 트와이스의 월드투어 'THIS IS FOR' 피날레, 데이식스(DAY6)의 10주년 투어 'The DECADE'가 성황리에 진행 중입니다.</span>
+                            <span class="lang-en">With (G)I-DLE's 9th mini album 'We made', TXT Yeonjun's solo EP, and NCT Jaehyun's comeback, Twice's world tour 'THIS IS FOR' finale and DAY6's 10th anniversary tour 'The DECADE' are in full swing.</span>
                         </p>
                     </div>
                     <div class="text-xs text-brandPurple font-semibold flex items-center gap-1">
-                        <span>Summer Showdown</span> &middot; <span>오프라인 열기 고조</span>
+                        <span class="lang-ko">Summer Showdown &middot; 오프라인 열기 고조</span>
+                        <span class="lang-en">Summer Showdown &middot; Offline Concert Excitement</span>
                     </div>
                 </div>
 
@@ -274,13 +398,18 @@
                             <span class="bg-yellow-500/15 text-yellow-500 text-[10px] font-bold px-2.5 py-0.5 rounded-full">MARKET TREND</span>
                             <span class="text-gray-500 text-xs">2026.07</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">'빅4' 완전체 가동과 사상 초유의 슈퍼 사이클</h3>
+                        <h3 class="text-xl font-bold mb-3 hover:text-brandCyan transition-colors">
+                            <span class="lang-ko">'빅4' 완전체 가동과 사상 초유의 슈퍼 사이클</span>
+                            <span class="lang-en">'Big 4' Reunion Plans and Unprecedented Super Cycle</span>
+                        </h3>
                         <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                            BTS, 블랙핑크, 빅뱅, 엑소 등 한 시대를 풍미하고 K-POP 시장의 뼈대를 다진 전설적인 슈퍼 그룹들이 2026년 나란히 완전체 활동 계획을 가동하며 역대 가장 활발한 골든 제너레이션을 맞이하고 있습니다.
+                            <span class="lang-ko">BTS, 블랙핑크, 빅뱅, 엑소 등 한 시대를 풍미하고 K-POP 시장의 뼈대를 다진 전설적인 슈퍼 그룹들이 2026년 나란히 완전체 활동 계획을 가동하며 역대 가장 활발한 골든 제너레이션을 맞이하고 있습니다.</span>
+                            <span class="lang-en">Legendary groups BTS, BLACKPINK, BIGBANG, and EXO, who built the foundation of the K-POP market, are launching group activities in 2026, marking the most active golden generation in history.</span>
                         </p>
                     </div>
                     <div class="text-xs text-yellow-500 font-semibold flex items-center gap-1">
-                        <span>글로벌 문화 산업화</span> &middot; <span>시장 규모 극대화</span>
+                        <span class="lang-ko">글로벌 문화 산업화 &middot; 시장 규모 극대화</span>
+                        <span class="lang-en">Global Cultural Industry &middot; Maximizing Market Size</span>
                     </div>
                 </div>
             </div>
@@ -290,8 +419,14 @@
     <!-- Artist Spotlight -->
     <section id="artists" class="max-w-6xl mx-auto px-6 py-20">
         <div class="text-center mb-16">
-            <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mb-4">Artist Spotlight</h2>
-            <p class="text-gray-400 text-sm md:text-base">세계를 무대로 한 세대를 대표하는 K-POP 아티스트들</p>
+            <h2 class="font-outfit text-3xl md:text-4xl font-extrabold mb-4">
+                <span class="lang-ko">아티스트 스포트라이트</span>
+                <span class="lang-en">Artist Spotlight</span>
+            </h2>
+            <p class="text-gray-400 text-sm md:text-base">
+                <span class="lang-ko">세계를 무대로 한 세대를 대표하는 K-POP 아티스트들</span>
+                <span class="lang-en">Representative K-POP artists standing on the global stage</span>
+            </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -303,12 +438,20 @@
                         <rect x="25" y="25" width="50" height="50" fill="none" stroke="#fff" stroke-width="2" transform="rotate(45 50 50)"/>
                     </svg>
                     <i class="fa-solid fa-icons text-5xl text-white z-10"></i>
-                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/10 text-xs px-3 py-1 rounded-full text-white font-medium">2013 데뷔</span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/10 text-xs px-3 py-1 rounded-full text-white font-medium">
+                        <span class="lang-ko">2013 데뷔</span><span class="lang-en">2013 Debut</span>
+                    </span>
                 </div>
                 <div class="p-6">
                     <span class="text-brandPink text-xs font-bold uppercase tracking-wider">Global Icon</span>
-                    <h3 class="font-outfit text-xl font-bold mt-1 mb-3">방탄소년단 (BTS)</h3>
-                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">최근 5집 앨범 'ARIRANG' 및 수록곡 'SWIM'으로 다시 한번 전 세계 음원 차트를 뒤흔든 시대의 아이콘입니다.</p>
+                    <h3 class="font-outfit text-xl font-bold mt-1 mb-3">
+                        <span class="lang-ko">방탄소년단 (BTS)</span>
+                        <span class="lang-en">BTS</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        <span class="lang-ko">최근 5집 앨범 'ARIRANG' 및 수록곡 'SWIM'으로 다시 한번 전 세계 음원 차트를 뒤흔든 시대의 아이콘입니다.</span>
+                        <span class="lang-en">An icon of the era who recently shook the global music charts again with their 5th studio album 'ARIRANG' and the track 'SWIM'.</span>
+                    </p>
                     <a href="https://ibighit.com/bts" target="_blank" class="text-sm font-semibold text-white hover:text-brandPink flex items-center gap-2 transition-colors">
                         <i class="fa-solid fa-globe"></i> Official Web
                     </a>
@@ -322,12 +465,20 @@
                         <polygon points="50,15 90,85 10,85" fill="#fff" opacity="0.1" />
                     </svg>
                     <i class="fa-solid fa-gem text-5xl text-white z-10"></i>
-                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/10 text-xs px-3 py-1 rounded-full text-white font-medium">2016 데뷔</span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/10 text-xs px-3 py-1 rounded-full text-white font-medium">
+                        <span class="lang-ko">2016 데뷔</span><span class="lang-en">2016 Debut</span>
+                    </span>
                 </div>
                 <div class="p-6">
                     <span class="text-brandCyan text-xs font-bold uppercase tracking-wider">Fashion & Music</span>
-                    <h3 class="font-outfit text-xl font-bold mt-1 mb-3">블랙핑크 (BLACKPINK)</h3>
-                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">2026년 완전체 컴백 계획을 가동하며 전 세계 음악 및 패션 앰버서더 생태계에 강력한 지각변동을 예고하고 있습니다.</p>
+                    <h3 class="font-outfit text-xl font-bold mt-1 mb-3">
+                        <span class="lang-ko">블랙핑크 (BLACKPINK)</span>
+                        <span class="lang-en">BLACKPINK</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        <span class="lang-ko">2026년 완전체 컴백 계획을 가동하며 전 세계 음악 및 패션 앰버서더 생태계에 강력한 지각변동을 예고하고 있습니다.</span>
+                        <span class="lang-en">Announcing group comeback plans for 2026, prompting a massive earthquake in the global music and luxury fashion ambassador ecosystems.</span>
+                    </p>
                     <a href="https://ygfamily.com" target="_blank" class="text-sm font-semibold text-white hover:text-brandCyan flex items-center gap-2 transition-colors">
                         <i class="fa-solid fa-globe"></i> Official Web
                     </a>
@@ -342,12 +493,20 @@
                         <circle cx="65" cy="65" r="25" fill="#fff" opacity="0.1" />
                     </svg>
                     <i class="fa-solid fa-compact-disc text-5xl text-white z-10"></i>
-                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/10 text-xs px-3 py-1 rounded-full text-white font-medium">2022 데뷔</span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/10 text-xs px-3 py-1 rounded-full text-white font-medium">
+                        <span class="lang-ko">2022 데뷔</span><span class="lang-en">2022 Debut</span>
+                    </span>
                 </div>
                 <div class="p-6">
                     <span class="text-brandPurple text-xs font-bold uppercase tracking-wider">Easy Listening</span>
-                    <h3 class="font-outfit text-xl font-bold mt-1 mb-3">뉴진스 (NewJeans)</h3>
-                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">트렌디하고 레트로한 2000년대 감성과 편안한 이지리스닝을 기치로, 새로운 신드롬을 선도하고 있습니다.</p>
+                    <h3 class="font-outfit text-xl font-bold mt-1 mb-3">
+                        <span class="lang-ko">뉴진스 (NewJeans)</span>
+                        <span class="lang-en">NewJeans</span>
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        <span class="lang-ko">트렌디하고 레트로한 2000년대 감성과 편안한 이지리스닝을 기치로, 새로운 신드롬을 선도하고 있습니다.</span>
+                        <span class="lang-en">Leading a new syndrome with their trendy, retro 2000s vibes and comfortable, easy-listening musical style.</span>
+                    </p>
                     <a href="https://ador.world" target="_blank" class="text-sm font-semibold text-white hover:text-brandPurple flex items-center gap-2 transition-colors">
                         <i class="fa-solid fa-globe"></i> Official Web
                     </a>
@@ -365,17 +524,20 @@
                 </div>
             </div>
             <h2 class="font-outfit text-2xl md:text-3xl font-extrabold mb-2">K-POP Mini Trivia</h2>
-            <p class="text-gray-400 text-base mb-8" id="quiz-question">Q. 빌보드 '핫 100' 차트 1위를 최초로 달성한 한국 가수는 누구일까요?</p>
+            <p class="text-gray-400 text-base mb-8" id="quiz-question">
+                <span class="lang-ko">Q. 빌보드 '핫 100' 차트 1위를 최초로 달성한 한국 가수는 누구일까요?</span>
+                <span class="lang-en">Q. Who is the first Korean artist to top the Billboard Hot 100 chart?</span>
+            </p>
             
             <div class="flex flex-col gap-3 max-w-md mx-auto mb-6">
                 <button class="quiz-option bg-white/[0.02] border border-white/10 hover:border-brandCyan/60 hover:bg-white/[0.04] py-4 rounded-xl font-semibold transition-all duration-300 text-left px-6 hover:translate-x-1" onclick="checkAnswer(this, false)">
-                    싸이 (PSY)
+                    <span class="lang-ko">싸이 (PSY)</span><span class="lang-en">PSY</span>
                 </button>
                 <button class="quiz-option bg-white/[0.02] border border-white/10 hover:border-brandCyan/60 hover:bg-white/[0.04] py-4 rounded-xl font-semibold transition-all duration-300 text-left px-6 hover:translate-x-1" onclick="checkAnswer(this, true)">
-                    방탄소년단 (BTS)
+                    <span class="lang-ko">방탄소년단 (BTS)</span><span class="lang-en">BTS</span>
                 </button>
                 <button class="quiz-option bg-white/[0.02] border border-white/10 hover:border-brandCyan/60 hover:bg-white/[0.04] py-4 rounded-xl font-semibold transition-all duration-300 text-left px-6 hover:translate-x-1" onclick="checkAnswer(this, false)">
-                    블랙핑크 (BLACKPINK)
+                    <span class="lang-ko">블랙핑크 (BLACKPINK)</span><span class="lang-en">BLACKPINK</span>
                 </button>
             </div>
             <p class="text-sm font-semibold h-6" id="quiz-result"></p>
@@ -384,12 +546,40 @@
 
     <!-- Footer -->
     <footer class="border-t border-white/10 py-10 mt-20 text-center text-gray-500 text-xs md:text-sm">
-        <p>&copy; 2026 K-POP Pulse. All Rights Reserved. Designed with Tailwind CSS & Wikipedia.</p>
+        <p>
+            &copy; 2026 K-POP Pulse. All Rights Reserved. 
+            <span class="lang-ko">Tailwind CSS와 위키백과 정보로 디자인되었습니다.</span>
+            <span class="lang-en">Designed with Tailwind CSS & Wikipedia.</span>
+        </p>
     </footer>
 
     <script>
-        function checkAnswer(button, isCorrect) {
+        // Language Toggle Function
+        function toggleLanguage() {
+            const htmlTag = document.documentElement;
+            const currentLang = htmlTag.getAttribute('lang');
+            
+            if (currentLang === 'ko') {
+                htmlTag.setAttribute('lang', 'en');
+            } else {
+                htmlTag.setAttribute('lang', 'ko');
+            }
+            
+            // Clear quiz feedback on language change
+            document.getElementById('quiz-result').textContent = "";
             const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => {
+                opt.style.opacity = '1';
+                opt.style.pointerEvents = 'auto';
+                opt.classList.remove('border-brandCyan', 'bg-brandCyan/10', 'text-brandCyan');
+            });
+        }
+
+        // Quiz Logic
+        function checkAnswer(button, isCorrect) {
+            const currentLang = document.documentElement.getAttribute('lang');
+            const options = document.querySelectorAll('.quiz-option');
+            
             options.forEach(opt => {
                 opt.style.opacity = '0.4';
                 opt.style.pointerEvents = 'none';
@@ -400,10 +590,18 @@
 
             const resultElement = document.getElementById('quiz-result');
             if (isCorrect) {
-                resultElement.textContent = "정답입니다! 🎉 (BTS - Dynamite)";
+                if (currentLang === 'ko') {
+                    resultElement.textContent = "정답입니다! 🎉 (BTS - Dynamite)";
+                } else {
+                    resultElement.textContent = "Correct! 🎉 (BTS - Dynamite)";
+                }
                 resultElement.className = "text-sm font-semibold text-brandCyan h-6";
             } else {
-                resultElement.textContent = "아쉽습니다! 다시 한번 맞춰보세요. 😮";
+                if (currentLang === 'ko') {
+                    resultElement.textContent = "아쉽습니다! 다시 한번 맞춰보세요. 😮";
+                } else {
+                    resultElement.textContent = "Wrong! Try again. 😮";
+                }
                 resultElement.className = "text-sm font-semibold text-brandPink h-6";
                 setTimeout(() => {
                     options.forEach(opt => {
